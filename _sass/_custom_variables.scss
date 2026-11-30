@@ -1,8 +1,7 @@
 
 /*-----General styling-----*/
-// $font-family-theme: "Ubuntu Sans", "Segoe UI Variable", "Segoe UI", Helvetica, -apple-system, BlinkMacSystemFont, sans-serif;
-$font-family-theme: "Inter", helvetica, system-ui, sans-serif;
-// $font-family-theme: "Roboto", helvetica, system-ui, sans-serif;
+$font-family-theme: "Ubuntu Sans", "Segoe UI Variable", "Segoe UI", Helvetica, -apple-system, BlinkMacSystemFont, sans-serif;
+
 .form-control{
   border: 1px solid $light-x;
   background-color: $white;
@@ -10,8 +9,4 @@ $font-family-theme: "Inter", helvetica, system-ui, sans-serif;
 
 .landingpage{
   margin-bottom: 15px;
-}
-
-main p a {
-  font-weight: 800;
 }
