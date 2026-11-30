@@ -14,5 +14,5 @@ The tasks are presented in alphabetical order, and you can use the filters to se
 
 {% include task-tiles-filterable.html col=3 %}
 
-[life_cycle]: life_cycle.md
+[life_cycle]: research_software_and_quality/life_cycle.md
 [roles]: roles.md
