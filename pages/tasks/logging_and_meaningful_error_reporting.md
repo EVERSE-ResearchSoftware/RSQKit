@@ -53,71 +53,104 @@ Software which does not report information back to a user about its state is mor
 - Are errors reported in a manner that gives the user of the software enough information to report it to a developer?
 - Is there an obvious location for users to report errors in software?
 
-UP TO HERE
-
-If we are unable to demonstrate that our software fulfils these criteria, why would anyone use it?
+If software silently dies for no reason, or worse, causes an error that renders a user's machine into a state which requires some form of recovery, then this reduces the user's trust in the software.
 
 ### Considerations
 
 Having logging and error reporting for our software is crucial for several reasons.
 
-- reason 1
-- reason 2
-- reason 3
+- Logging gives developers, maintainers and users information about the current state of a running job in a piece of software, increasing the understanding of what is happening in the software and the confidence that it is behaving as intended.
+- The act of logging encourages developers to consider what information about the state of a running job should be made available to a user.
+- Logging allows a developer, maintainer or user the ability to look through a log of information about a run that has completed rather than requiring the user to be receiving and interpreting information in real time.
+- Error reporting in a meaningful manner should allow a developer or maintainer to be able to pinpoint where within the software's code an error has occurred and what the state of any parameters that caused the error was at the time.
+- Error reporting with meaningful messages will improve a user's confidence that software will behave appropriately under testing and experimental work.  
+- The act of writing meaningful error messages encourages developers to consider what might go wrong in all aspects of software they write and results in them writing better software, enabling better research.
 
 ## What types of logging and error reporting exist?
 
 ### Description
 
-Logging and error reporting in general often depends upon the choice of programming language or domain.
-
-As we have already seen, testing code involves checking whether it behaves as expected.
-There are two main types of testing: [**functional testing**][functional-testing] and [**non-functional testing**][non-functional-testing].
-Each type addresses different aspects of the software’s performance and quality and can be achieved via different tests.
-Both should be used when testing our software.
+The type of logging and error reporting used in software depends upon the choice of programming language or domain for the software. Occasionally the choice of programming language may be affected by its robustness and error reporting under the hood.
 
 #### Logging
 
-Logging
+Logging is available in different domains; to take some examples, see what is available in [Python][logging-python], [C++][logging-c++-boost], [R][logging-R-cran-logger], [Julia][logging-julia], [C#][logging-c#] and [Java][logging-java] 
 
 #### Error reporting
 
-Error reporting
+Error reporting in different domains: [Python][errors-python], [C++][errors-c++], [R][errors-R-trycatchlog], [Julia][errors-julia], [C#][errors-c#] and [Java][errors-java].
 
 ### Considerations
 
+- What built-in facilities are available for logging within a particular language, or are the best examples reliant on third-party libraries?
+- What basic structure does the language have for reporting errors, and how easy is it to extend it to cover error cases which may be unique to the software being written?
 
 ## How do we log code?
 
 ### Description
 
-how do we log code
+The act of writing log messages is particular to the software that is being written, and there are often multiple stages to what a logging solution might look like. When prototyping code as a software engineer it may be more straightforward to simply use print statements in order to get 
 
 #### Informal printing
 
-Informal printing...
+Simple printing out of various important aspects of calculations performed by a piece of software can often be sufficient to help during the initial development process.
 
 #### Using a logger
 
-Using a logger...
+Once software is out of an initial development phase, consideration should be given as to how messages it is currently printing to the console ought to be captured.
 
 ### Solutions
 
-How to do things
+The following should be done when logging:
+
+- Logging should have different levels. Log messages should be classified into categories e.g. "Information", "Error", "Debug", each of these growing in how many messages are written to them (i.e. everything in "Information" is repeated in "Error", and so on), and either separated into different log files or clearly marked within a single log file for ease of separating out e.g. "Information" from "Debug" via the use of searching tools.
+- Logging should be time-stamped. In particular, if logging messages are coming from different places, it should be clear from where the message originated.
+- Logging should by default not report too much information, particularly if there is a real-time aspect or memory considerations within the code.
 
 ## How do we report errors?
 
 ### Description
 
-How do we report errors
+Reporting errors is dependent upon the syntax of the programming language chosen, but in most cases some form of `try - catch` structure should be used. For example, in Python, imagine we have a function 
+
+```python
+def check_sign(val):
+    if val > 0:
+        print(f'Value: {val} is positive.')
+    elif val == 0:
+        print(f'Value: {val} is zero.')
+    else:
+        print(f'Value: {val} is negative.')
+```
+
+A `try - except` can be used in conjunction with it to check the value being passed has a sensible type:
+
+```python
+try:
+    check_sign(val)
+except TypeError as err:
+    print('Val is not a number')
+    print(f'The run-time error is: {err}')
+    exit(0)
+```
+
+In this example, the software catches the error and exits the program.
+
+In a real-world example some of the print statements here would likely be logged too.
 
 ### Considerations
 
-Benefits of reporting errors
+- Consider whether an error is serious enough to warrant immediately exiting the program, or whether it is possible to continue with some loss of functionality. If it is possible to continue, log the "error" as a warning so that the developer / user are aware of it.
+- Each error should be reported with enough information for it to be reproducible.
 
 ### Solutions
 
-How to do this
+The following should be done when reporting errors:
+
+- Any common errors that are encountered during development should be caught and dealt with where possible.
+- Ensure in particular that anything that requires an API or internet connection has an understandable error message displayed when a connection fails or is temperamental.
+- [Testing][testing] should ensure that all declared error cases are covered, where possible.
+
 
 {% assign child_pages = page.child_pages | join: ', ' %}
 {% if child_pages != null and child_pages != '' %}
@@ -142,3 +175,4 @@ This is a glossary and a suggested list of tool-specific sub-tasks to have a loo
 [errors-julia]: https://docs.julialang.org/en/v1/manual/control-flow/#Exception-Handling
 [errors-c#]: https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/exception-handling
 [errors-java]: https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html
+[testing]: ./testing_software
