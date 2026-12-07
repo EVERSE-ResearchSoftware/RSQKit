@@ -6,7 +6,7 @@ page_id: developing_software_as_a_service
 related_pages:
   tasks: [ci_cd, testing_software, reproducible_software_environments, software_documentation, packaging_releasing_software, deploying_research_software_on_kubernetes]
 quality_indicators: []
-keywords: ["cloud service", "software as a service", "deployment", "operations", "research software"]
+keywords: ["cloud service", "cloud", "software as a service", "deployment", "operations"]
 roles: [research_software_engineer, product_owner, researcher_who_codes]
 stages: [release, maintenance]
 ---
@@ -135,3 +135,12 @@ If the service is being retired, communicate the timeline to users and provide a
 - [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) provides security requirements for web applications and services.
 - [Google SRE Book: Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) discusses monitoring signals and how to use them to understand service behaviour.
 - [Kubernetes documentation: Liveness, readiness, and startup probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/) explains health checks for applications running on Kubernetes.
+
+{% assign child_pages = page.child_pages | join: ', ' %}
+{% if child_pages != null and child_pages != '' %}
+## Tool- or Domain-Specific Tasks
+
+This is a suggested list tool-specific sub-tasks to have a look at.
+
+{% include section-navigation-tiles.html type="tasks" custom=child_pages sort=false col=2 %}
+{% endif %}
