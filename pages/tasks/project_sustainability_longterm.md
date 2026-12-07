@@ -1,5 +1,5 @@
 ---
-title: How do you sustain your research software project long-term?
+title: Sustaining a research software project
 description: How do you sustain your research software project long-term?
 contributors: ["Rena Bakhshi", "Deekshitha Kumbla"]
 page_id: sustain_long_term
