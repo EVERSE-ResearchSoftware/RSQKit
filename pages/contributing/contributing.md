@@ -8,9 +8,9 @@ RSQKit is a community resource, and we welcome contributions from anyone with an
 
 There are many ways to contribute, from reporting an issue or contributing new content, to becoming more actively involved in the development of RSQKit.
 
-## Ways to Contribute
+## Ways to contribute
 
-### Suggest an Improvement
+### Suggest an improvement
 
 Have you found something that is unclear, outdated or incorrect? You can [create an issue on GitHub](https://github.com/EVERSE-ResearchSoftware/RSQKit/issues/new) to suggest an improvement or let us know about a problem.
 
@@ -18,7 +18,7 @@ You don't need to know how to make the change yourself. Just describing the prob
 
 See the [Contribution Guidelines](contribution_guidelines) for more information about making changes to RSQKit.
 
-### Contribute New Content
+### Contribute new content
 
 Spotted a gap in RSQKit? We also welcome more substantial contributions. You could expand an existing page with new guidance, or create a new page covering a topic that isn't currently included.
 
@@ -26,13 +26,13 @@ Before starting, we recommend reading the [Contribution Guidelines](contribution
 
 If you have an idea but are unsure where it belongs, how much detail is needed, or how it fits with existing RSQKit content, we recommend discussing your idea with the [RSQKit Editorial Board](editorial_board). This can help identify related content and agree the best place for your contribution.
 
-### Help Shape the Future of RSQKit
+### Help shape the future of RSQKit
 
 If you have expertise or an interest in research software quality and would like to contribute on an ongoing basis, consider [joining the RSQKit Editorial Board](editorial_board).
 
 The Editorial Board helps shape the direction of RSQKit, develops and reviews content, and works with the wider research software community to improve the resource.
 
-## Before you Contribute
+## Before you contribute
 
 To help keep RSQKit content consistent, accessible, and useful, please have a look at the following guidelines before doing any work:
 
@@ -59,7 +59,7 @@ There are is also wider group of more general **Contributors**, either internal 
 **Contributors** do not author content per se (while they may provide small fixes or tweaks to the existing content) and **Editors** work with them to identify where and how their contribution fits best in RSQKit.
 
 
-## Ownership of Content
+## Ownership of content
 
 RSQKit is a community effort, with many contributors. No single Contributor or Editor owns the content of the site, or has the right to dictate what the content should be. 
 
