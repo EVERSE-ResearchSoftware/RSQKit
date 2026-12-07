@@ -26,9 +26,9 @@ Your responsibilities focus on coordinating and enabling effective software deve
 - Managing project scope and priorities — helping teams balance research goals, technical complexity, available resources and delivery expectations.
 - Managing resource allocation — coordinating people, expertise, infrastructure, and budgets required for software development activities.
 - Supporting software development workflows — coordinating development processes such as sprint planning, issue tracking, releases and reporting.
-- Encouraging adoption of collaborative development practices — supporting the use of [version control](../using_version_control), issue tracking, continuous integration, and transparent workflows across teams.
+- Encouraging adoption of collaborative development practices — supporting the use of [version control](./using_version_control), issue tracking, continuous integration, and transparent workflows across teams.
 - Tracking progress and delivery risks — monitoring schedules, blockers, dependencies, staffing constraints and technical risks.
-- Supporting quality assurance processes — ensuring time and resources are allocated for [testing software](../testing_software), [software documentation](../software_documentation), [code review](../performing_code_review), validation, and reproducibility activities (e.g. [software citation](/citing_software) and [licensing](/licensing_software)).
+- Supporting quality assurance processes — ensuring time and resources are allocated for [testing software](./testing_software), [software documentation](./software_documentation), [code review](./code_review), validation, and reproducibility activities (e.g. [software citation](./citing_software) and [licensing](./licensing_software)).
 - Coordinating software releases and deployment activities — schedule releases, integration activities and delivery processes.
 - Maintaining project documentation and reporting — making sure user and developer documentation is up-to-date; tracking decisions, lessons learned and project status.
 - Managing stakeholder expectations — communicating progress, limitations, delays, risks and trade-offs clearly to stakeholders.
@@ -36,12 +36,12 @@ Your responsibilities focus on coordinating and enabling effective software deve
 ## Software development & quality guidance
 
 - Project management methodologies — coordinating software projects using approaches such as [Agile software development](https://agilemanifesto.org/), [Scrum](https://scrumguides.org/), Kanban, hybrid, and traditional project management methods.
-- Research software development workflows — understanding practices such as [version control](../using_version_control), release cycles, issue tracking, and collaborative software development.
+- Research software development workflows — understanding practices such as [version control](./using_version_control), release cycles, issue tracking, and collaborative software development.
 - Risk and dependency management — identifying and mitigating technical, organisational, staffing, infrastructure, and delivery risks.
-- Software quality assurance processes — ensuring [testing](../testing_software), [code review](../performing_code_review), validation, reproducibility, and [documentation](../software_documentation) activities are incorporated into project plans.
+- Software quality assurance processes — ensuring [testing](./testing_software), [code review](./code_review), validation, reproducibility, and [documentation](./software_documentation) activities are incorporated into project plans.
 - Reproducibility and research integrity practices — supporting processes that improve reliability, transparency, and reproducibility of research software outputs. See guidance from [The Turing Way](https://book.the-turing-way.org/) and the [UK Reproducibility Network (UKRN)](https://www.ukrn.org/).
 - Open-source project coordination practices — managing distributed contributors, governance, community engagement, and collaborative development workflows. See the [Open Source Guides](https://opensource.guide/) and guidance from the [Research Software Alliance (ReSA)](https://www.researchsoft.org/).
 - Research software sustainability planning — considering maintenance, onboarding, training, infrastructure, funding, and long-term ownership. See resources from the [Institute for Research Software](https://www.software.ac.uk/) - e.g. on [Software Management Plans](https://www.software.ac.uk/news/software-management-plans).
 - Communication and stakeholder management practices — facilitating coordination across technical and non-technical communities through transparent communication and reporting.
-- Continuous integration and delivery practices — supporting reliable and repeatable development and release processes through [continuous integration and continuous delivery/deployment](../continuous_integration_continuous_delivery_deployment).
+- Continuous integration and delivery practices — supporting reliable and repeatable development and release processes through [continuous integration and continuous deployment](./ci_cd).
 - Research Software Maturity Models (RSMM) — understanding broader sustainability and quality considerations for research software projects. See the [Research Software Maturity Model (RSMM)](https://doi.org/10.48550/arXiv.2406.01788).

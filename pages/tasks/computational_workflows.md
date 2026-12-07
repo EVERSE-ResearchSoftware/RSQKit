@@ -58,7 +58,7 @@ In practice, researchers often combine approaches along this spectrum: for insta
 
 Using computational workflows offers several significant benefits for researchers dealing with complex or repetitive data processing and analysis tasks, including:
 
-* **reproducibility** - workflows formalise each step of your analysis, including data inputs, tools used, parameters, and environment. This ensures that anyone (including your future self) can reproduce the same results by rerunning the workflow. Read more on other aspects of[ reproducible software environments](/reproducible_software_environments).
+* **reproducibility** - workflows formalise each step of your analysis, including data inputs, tools used, parameters, and environment. This ensures that anyone (including your future self) can reproduce the same results by rerunning the workflow. Read more on other aspects of [reproducible software environments](./reproducible_software_environments).
 * **automation, efficiency and scaling** - once defined, a workflow can run automatically without manual intervention. This saves time, reduces human error, and makes it easier to repeat analyses across different datasets or experiments.
 * **scalability and resource management** - WMSs can handle large-scale data and distribute tasks across HPC clusters or cloud resources efficiently — ideal for data-intensive research that would be impossible on individual machines.
 * **transparency and provenance** - workflows serve as living documentation of your research process. They make your methods clear and transparent to collaborators, reviewers, and the broader community.
