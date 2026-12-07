@@ -16,7 +16,7 @@ roles: [researcher_who_codes, research_software_engineer, research_software_user
 
 ### Description
 
-[**Logging**][logging-computing] is the process of making information from code available to a developer or user in order to help them more easily evaluate whether the software is behaving correctly. It is an essential part of software development, aiming to make the debugging process more straightforward, and also a useful part of software testing and maintenance, aiming to provide users with information that they can report to developers or maintainers alongside unusual software behaviour. In a world where more and more software is (continuously) running in the cloud, logging can sometimes be the only way that a developer or maintainer can find out information that will help them understand how an application or (more likely) a mixture of applications is exhibiting strange behaviour.
+[**Logging**][logging-computing] is the process of making information from code available to a developer or user in order to help them more easily evaluate whether the software is behaving correctly. It is an essential part of software development, aiming to make the debugging process more straightforward, and also a useful part of [software testing][testing] and [maintenance](software_maintenance), aiming to provide users with information that they can report to developers or maintainers alongside unusual software behaviour. In a world where more and more software is (continuously) running in the cloud, logging can sometimes be the only way that a developer or maintainer can find out information that will help them understand how an application or (more likely) a mixture of applications is exhibiting strange behaviour.
 
 ### Considerations
 
@@ -37,18 +37,18 @@ Key aspects of logging include:
 
 Key aspects of error reporting include:
 
-- Ensuring that unexpected behaviour in software is caught and reported
-- Ensuring that the process of catching the error allows the software to exit gracefully and does not cause unnecessary problems to the machine running the software
-- Storing information about the state of the software when an error occurs, and reporting this in an understandable format to the user
-- Being aware of how imported libraries or modules report errors and incorporating this into the software that is using these libraries
+- Ensuring that unexpected behaviour in software is caught and reported.
+- Ensuring that the process of catching the error allows the software to exit gracefully and does not cause unnecessary problems to the machine running the software.
+- Storing information about the state of the software when an error occurs, and reporting this in an understandable format to the user.
+- Being aware of how imported libraries or modules report errors and incorporating this into the software that is using these libraries.
 
 ## Why is it important to log messages and report errors in a meaningful way?
 
 ### Description
 
-Software which does not report information back to a user about its state is more opaque. Error handling and reporting is an important part of this. A developer such as a research software engineer (link) should consider the following:
+Software which does not report information back to a user about its state is more opaque. Error handling and reporting is an important part of this. A developer such as a [research software engineer](research_software_engineer) should consider the following:
 
-- Are any logs created by the software accessible to either a user or a developer / maintainer?
+- Are any logs created by the software accessible to either a user, developer or maintainer?
 - Does the code we develop handle all plausible errors in a correct manner?
 - Are errors reported in a manner that gives the user of the software enough information to report it to a developer?
 - Is there an obvious location for users to report errors in software?
@@ -89,22 +89,22 @@ Error reporting in different domains: [Python][errors-python], [C++][errors-c++]
 
 ### Description
 
-The act of writing log messages is particular to the software that is being written, and there are often multiple stages to what a logging solution might look like. When prototyping code as a software engineer it may be more straightforward to simply use print statements in order to get 
+The act of writing log messages is particular to the software that is being written, and there are often multiple stages to what a logging solution might look like. When prototyping code as a software engineer it may be more straightforward to simply use print statements in order to speed up the development work.
 
 #### Informal printing
 
-Simple printing out of various important aspects of calculations performed by a piece of software can often be sufficient to help during the initial development process.
+Simple printing out of various important aspects of calculations performed by a piece of software or the current state of certain variables within the software can often be sufficient to help during the initial development process.
 
 #### Using a logger
 
-Once software is out of an initial development phase, consideration should be given as to how messages it is currently printing to the console ought to be captured.
+Once software is out of an initial development phase, consideration should be given as to how messages it is currently printing to the console ought to be captured and stored for future reference.
 
 ### Solutions
 
 The following should be done when logging:
 
 - Logging should have different levels. Log messages should be classified into categories e.g. "Information", "Error", "Debug", each of these growing in how many messages are written to them (i.e. everything in "Information" is repeated in "Error", and so on), and either separated into different log files or clearly marked within a single log file for ease of separating out e.g. "Information" from "Debug" via the use of searching tools.
-- Logging should be time-stamped. In particular, if logging messages are coming from different places, it should be clear from where the message originated.
+- Logging should be time-stamped. In particular, if logging messages are coming from different places, it should be clear when and from where the message originated.
 - Logging should by default not report too much information, particularly if there is a real-time aspect or memory considerations within the code.
 
 ## How do we report errors?
@@ -136,7 +136,7 @@ except TypeError as err:
 
 In this example, the software catches the error and exits the program.
 
-In a real-world example some of the print statements here would likely be logged too.
+In a real-world example some of the print statements here would likely be part of a logging system.
 
 ### Considerations
 
@@ -147,7 +147,7 @@ In a real-world example some of the print statements here would likely be logged
 
 The following should be done when reporting errors:
 
-- Any common errors that are encountered during development should be caught and dealt with where possible.
+- Any errors that are encountered during development should either have messages that are clear enough so that a user can understand what they may have done wrong, or should be caught and reported to a user using language the user can understand.
 - Ensure in particular that anything that requires an API or internet connection has an understandable error message displayed when a connection fails or is temperamental.
 - [Testing][testing] should ensure that all declared error cases are covered, where possible.
 
