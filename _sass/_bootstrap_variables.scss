@@ -2,7 +2,7 @@
 $white: #fff;
 $primary: #a64e89;
 $gray-600: #73757d;
-$blue: #287baf;
+$blue: #376ac3;
 $light: #f3f1f2;
 $light-x: #e3e1e4;
 $dark: #282827;
@@ -20,7 +20,9 @@ $info: $blue;
 $link-decoration: none;
 $body-bg: $white;
 $body-color: $dark;
-$font-family-sans-serif: "Ubuntu Sans", "Segoe UI Variable", "Segoe UI", Helvetica, -apple-system, BlinkMacSystemFont, sans-serif;
+$font-family-sans-serif: "Google Sans Flex", helvetica, system-ui, sans-serif;
+// $font-family-sans-serif: "Lato", helvetica, system-ui, sans-serif;
+// $font-family-sans-serif: "Inter", helvetica, system-ui, sans-serif;
 
 $alert-border-width: 0;
 $input-group-addon-bg: $light-x;
