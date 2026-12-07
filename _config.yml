@@ -136,9 +136,12 @@ theme_variables:
   topnav:
     bluesky: https://bsky.app/profile/eosc-everse.bsky.social
     linkedin: https://www.linkedin.com/company/eosc-everse
-    fonts:
-      - https://fonts.googleapis.com/css?family=Roboto&display=swap
-      - https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap
+  fonts:
+    - https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap
+    - https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap
+    - https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap
+    - https://fonts.googleapis.com/css?family=Roboto&display=swap
+    - https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap
 
 
 plugins:
