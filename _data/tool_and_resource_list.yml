@@ -1514,4 +1514,10 @@
     vulnerabilities and can run in CI pipelines.
   url: 'https://www.zaproxy.org/'
   catalog: RSQKit
-
+- id: kubectl
+  name: kubectl
+  description: >-
+    kubectl is the command-line tool for running commands against Kubernetes clusters via the Kubernetes API. 
+    You use it to deploy apps, inspect resources, manage workloads, and troubleshoot issues from your terminal.
+  url: 'https://kubernetes.io/docs/tasks/tools/'
+  catalog: RSQKit

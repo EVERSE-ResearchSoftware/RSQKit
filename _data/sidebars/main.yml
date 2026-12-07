@@ -130,6 +130,10 @@ subitems:
         url: /performance_profiling_and_optimization
       - title: "Releasing software"
         url: /releasing_software
+      - title: "Developing software as a service"
+        url: /developing_software_as_a_service
+      - title: "Deploying software on Kubernetes"
+        url: /deploying_research_software_on_kubernetes
       - title: "Archiving software"
         url: /archiving_software
       - title: "Code of conduct"
