@@ -1,126 +1,135 @@
 ---
-title: Developing a research software application into a cloud service
-description: How do you evolve a research software application into a service that people can use over a network?
+title: Developing research software into a service
+description: How to transition from a standalone research software application to an operational service covering preparation, deployment, security, operation, and long-term sustainability.
 contributors: ["Shraddha Bajare"]
 page_id: developing_software_as_a_service
 related_pages:
-  your_tasks: [ci_cd, testing_software, reproducible_software_environments, software_documentation, packaging_releasing_software, deploying_research_software_on_kubernetes]
+  tasks: [ci_cd, testing_software, reproducible_software_environments, software_documentation, packaging_releasing_software, deploying_research_software_on_kubernetes]
 quality_indicators: []
 keywords: ["cloud service", "software as a service", "deployment", "operations", "research software"]
-training: []
+roles: [research_software_engineer, product_owner, researcher_who_codes]
+stages: [release, maintenance]
 ---
 
-## How do you develop a research software application into a cloud service?
+
+## Developing research software into a service
 
 ### Description
 
-A cloud service makes an application available to users over a network, for example through a web interface, an application programming interface (API), or a hosted computational workflow.
-Users can access the application without installing and maintaining it's full software environment themselves.
+A service makes a research software application available to users over a network, for example through a web interface, an application programming interface (API), or a hosted computational workflow. Users can access the application without installing and maintaining its full software environment themselves.
 
-The service may run on a public cloud, an institutional platform, or infrastructure managed by your research group.
-Moving an application to a cloud environment does not automatically make it a service.
-You also need to plan how it will be secured, operated, supported, and sustained.
+Providing research software as a service can be particularly beneficial when users need remote access to an application, a shared software environment or data, or access to computing resources (such as high-performance processors, GPUs, or large amounts of memory and storage) that are not readily available on their local machines. 
+It can also lower barriers to software adoption by reducing the technical expertise and effort required to install, configure, and run the application.
+
+A service may be hosted on a public cloud, an institutional platform, or infrastructure managed by a research group. 
+Evolving a research software application into a service involves more than deploying it to a hosting environment. 
+It represents a transition from distributing software for users to install and run themselves to providing an operational service where the software, its execution environment, and the underlying infrastructure are managed on behalf of users.
 
 ### Considerations
 
-- Users may need a shared application, remote access, or computing resources that are difficult to install or provide locally.
-- Users may need to upload sensitive or regulated data, so you need to understand the applicable data-management, privacy, and institutional requirements before choosing where and how to host the service.
-- A service introduces ongoing responsibilities, including monitoring, responding to incidents, applying updates, managing costs, and helping users.
-- Research software may have intermittent funding or a short project lifetime, so consider who will operate the service and what will happen when it's funding or hosting ends.
-- A hosted service may not be the best delivery option if users can meet their needs with a package, container, or reproducible workflow.
+- A hosted service may not be necessary if users' needs can be met by providing a software package that users can install and run locally, a container that bundles the application with its dependencies, or a reproducible workflow that enables users to execute the computational steps in their own computing environment.
+- Providing a service introduces ongoing responsibilities beyond developing the software itself. 
+These include monitoring the service's availability and performance, responding to technical and security incidents, applying software and security updates, managing infrastructure and running costs, and providing user support.
+- The choice of hosting provider and platform should take into account the types of data the service will handle, particularly sensitive or regulated data. 
+Check your project's and institution's data management, security, and privacy requirements, as well as which hosting providers and platforms your institution approves or recommends.
+- Research software is often developed through time-limited projects or relies on intermittent funding. 
+Consider who will be responsible for operating and maintaining the service beyond the initial project lifetime, how its ongoing costs will be covered, and what will happen to the service, its users, and their data if funding or hosting arrangements come to an end.
 
 ### Solutions
 
-- Start by describing the users, the tasks they need to complete, and the inputs and outputs the service will handle.
-- Identify constraints such as data sensitivity, expected usage, availability needs, computing requirements, funding, and the skills available to operate the service.
-- Compare a hosted application with alternatives such as publishing a package, providing a container, or sharing a reproducible environment.
-  The [Packaging and releasing software page](./packaging_releasing_software) and [Reproducible software environments page](./reproducible_software_environments) describe some of these alternatives.
-- Agree on who owns the service, who supports users, and how the service will be funded and retired before committing to a long-term deployment.
+- Identify who will use the service, what tasks they need to perform, how they will interact with the application, and what data and outputs the service will handle.
+- Establish the service's requirements and constraints, including data sensitivity, anticipated usage, availability, computing and storage needs, available funding, and operational expertise.
+- Consult your institution's research IT or equivalent support team to identify suitable hosting options, understand relevant institutional policies, and determine what infrastructure and operational support are available.
+- Evaluate whether a hosted service is the most appropriate way to make your software available to users, compared with alternatives such as distributing an installable software package, providing a container, or sharing a reproducible computational workflow. 
+- Establish who will be responsible for operating, maintaining, and supporting the service throughout its lifetime. 
+Plan how ongoing costs will be covered and how the service will eventually be retired, including what will happen to users and their data, before committing to a long-term deployment.
 
-## How do you prepare your application to run as a service?
+## How do you prepare software to run as a service?
 
 ### Description
 
-An application designed for a single user or a local computer may assume that it can access local files, retain state between runs, or use the same permissions for every user.
-A service needs clear boundaries between users, the application, it's data, and the infrastructure it runs on.
+An application originally designed for a single user or to run on a local computer may make assumptions about access to local files, the ability to retain state between runs, or the permissions available to users. 
+Preparing an application to run as a service requires establishing clear boundaries between users, the application, its data, and the underlying infrastructure, while ensuring that multiple users can access it securely and reliably.
 
 ### Considerations
 
-- A web application, an API, and a service that runs long computational jobs have different interaction, performance, and scaling requirements.
-- Some research workloads take longer than a typical web request and may need to run asynchronously as jobs.
-- Local filesystems on cloud instances or containers may be temporary and should not be treated as durable storage.
-- Concurrent users can compete for memory, processor time, storage, accelerators, or other shared resources.
-- Research outputs may need to retain information about the software version, parameters, and input data used to produce them.
+- Different types of services, such as web applications, APIs, and services that execute long-running computational jobs, have different requirements for user interaction, performance, and scalability.
+- Some research workloads take longer to complete than a typical web request can accommodate and may need to run asynchronously as background jobs.
+- Local filesystems on cloud instances or containers may be temporary and should not be relied upon for persistent data storage.
+- Multiple users accessing the service concurrently may compete for shared computing resources, such as memory, processor time, storage, and hardware accelerators (e.g. GPUs).
+- Research outputs may need to be accompanied by information about the software version, configuration, parameters, and input data used to produce them to support research reproducibility.
 
 ### Solutions
 
-- Separate the user interface or API from the scientific computation where this makes the software easier to test, operate, or scale.
-- Validate inputs and return clear errors without exposing secrets, private data, or internal infrastructure details.
-- For long-running work, consider a job-based interface that reports progress and makes results available when processing finishes.
-- Store persistent data in an appropriate managed or institutionally supported storage system rather than relying on a container's writable filesystem.
-- Record relevant software versions, configuration, and provenance with outputs when this is important for interpreting or reproducing research results.
-- Define resource limits and, where appropriate, quotas so that one user's workload cannot exhaust resources needed by others.
-- Keep environment-specific configuration outside the application code, and provide secrets through an approved secret-management mechanism rather than embedding them in source code or container images.
-- Use authentication and authorisation when needed, and give the application and it's users only the access they require.
+- Separate the user interface or API from the underlying scientific computation where this makes the software easier to develop, test, operate, or scale.
+- Validate user inputs and provide clear, meaningful error messages without exposing secrets, sensitive data, or internal infrastructure details.
+- For long-running computational tasks, consider a job-based interface that allows users to submit jobs, monitor their progress, and retrieve results once processing is complete.
+- Store persistent data in an appropriate managed or institutionally supported storage system rather than relying on the local filesystem of a container or cloud instance.
+- Record relevant software versions, configuration, parameters, and data provenance alongside research outputs where this is important for interpreting or reproducing results.
+- Define resource limits and, where appropriate, usage quotas to prevent individual users or workloads from exhausting resources needed by others.
+- Keep environment-specific configuration separate from the application code. 
+Manage sensitive information, such as passwords, API keys, and access tokens, using an approved secret management mechanism rather than embedding it in source code or container images.
+- Implement appropriate authentication and authorisation mechanisms to control access to the service and its data. Follow the principle of least privilege by granting the application and its users only the permissions they need.
 
-## How do you deploy the service reliably?
+## How do you deploy software as a service?
 
 ### Description
 
-Deployment is the process of making a tested version of the application available in the environment where users will access it.
-Repeatable deployment reduces manual errors and makes it easier to understand which version is running.
+Deployment is the process of making a tested version of the application available in a hosting environment where users can access it. 
+A reliable and repeatable deployment process reduces manual errors, ensures consistency between environments, and makes it easier to identify which version of the software is running, introduce updates, and recover from unsuccessful deployments.
 
 ### Considerations
 
-- The deployment approach should fit the application's resource needs, the hosting organisation's policies, and the team's operational skills.
-- Containers can help package an application and it's dependencies, but they do not replace decisions about storage, security, networking, or operations.
-- {% tool "kubernetes" %} can help manage containerised applications, but it may adds operational complexity and which is not required for every service.
-  If you have access to a suitable cluster, see the [Kubernetes deployment task](./deploying_research_software_on_kubernetes).
-- Application updates can affect stored data, user workflows, or compatibility with existing clients.
-- A successful build or deployment does not by itself show that the service works correctly for users.
+- The deployment approach should be appropriate for the application's computing and storage requirements, the hosting organisation's policies, and the technical and operational expertise available within the team.
+- Containers can simplify packaging and deploying an application and its dependencies, but they do not remove the need to make decisions about data storage, security, networking, and ongoing operations.
+- {% tool "kubernetes" %} can help orchestrate and manage containerised applications, but it introduces additional operational complexity and may not be necessary for every service. 
+If you have access to a suitable cluster, see the [Kubernetes deployment page](./deploying_research_software_on_kubernetes).
+- Application updates may affect existing data, user workflows, or compatibility with other software and clients that interact with the service.
+- A successful build or deployment does not necessarily mean that the service functions correctly or meets users' needs in the deployed environment.
 
 ### Solutions
 
-- Choose the simplest hosting model that meets the service's requirements, such as an institutional platform, a managed application service, a virtual machine, or a container platform.
-- If you are considering Kubernetes, check that the cluster and the expertise to operate it are available before designing around it.
-- Keep deployment configuration under version control where appropriate, and use infrastructure-as-code practices when they make environments easier to reproduce and review.
-- Build and test deployment artifacts through a continuous integration and delivery process.
-  See the [CI/CD page](./ci_cd) for guidance on automating builds, tests, and delivery.
-- Tag released artifacts with traceable versions, and avoid relying on mutable tags such as `latest` for production deployments.
-- Test changes in a representative staging environment before releasing them to users.
-- Plan how to roll back an application release and how to handle database or data-format changes that cannot be rolled back automatically.
-- Test the deployed service with realistic workflows, including failure cases, access controls, and the data users are expected to process.
-  The [Testing software page](./testing_software) provides further guidance on testing.
+- Choose the simplest hosting and deployment model that meets the service's requirements, such as an institutional hosting platform, a managed application service, a virtual machine, or a container platform.
+- If you are considering Kubernetes, establish whether a suitable cluster, technical expertise, and operational support are available before designing your deployment around it.
+- Keep deployment configuration under version control where appropriate, and adopt [infrastructure-as-code](https://en.wikipedia.org/wiki/Infrastructure_as_code) practices to make deployment environments easier to reproduce, review, and maintain.
+- Automate the building and testing of deployment artefacts through a continuous integration and delivery (CI/CD) process. 
+See the [CI/CD page](./ci_cd) for guidance on automating builds, tests, and delivery.
+- Assign traceable versions to deployment artefacts and avoid relying on mutable tags such as `latest` for production deployments.
+- Test application and infrastructure changes in a representative staging environment that closely resembles the production environment before making them available to users.
+- Establish a rollback strategy to restore a previous working version of the application if a deployment fails. 
+Consider how to handle changes to databases or data formats that may not be easily reversible.
+- Test the deployed service using realistic user workflows and representative data, including expected usage, failure scenarios, and access controls. 
+The [testing software page](./testing_software) provides some guidance on testing.
 
 ## How do you operate and sustain the service?
 
 ### Description
 
-Once users depend on a hosted application, you need to keep track of it's health and have a plan for incidents, maintenance, and changes.
-The level of service you promise should match the resources and support your team can sustain.
+Once users depend on a hosted application, operating the service involves monitoring its health and performance, responding to incidents, carrying out routine maintenance, and managing changes over time.
+The level of service provided should reflect users' needs and expectations, as well as the resources, funding, and operational support your team can sustain.
 
 ### Considerations
 
-- A service needs a named operational owner and a clear way for users to report problems.
-- Logs, metrics, and alerts are useful only when someone can review them and respond to relevant problems.
-- Monitoring and diagnostic data can contain personal, sensitive, or research data and should be collected and retained appropriately.
-- Backups are only useful if you know what needs to be restored and have tested the restoration process.
-- Usage, storage, and compute costs can change as the number of users or size of workloads grows.
-- Users need notice when you change interfaces, suspend the service, or retire it.
+- A service needs a named operational owner, clearly defined support responsibilities, and a clear way for users to report problems.
+- Logs, metrics, and alerts are useful only if someone is available to review them, identify problems, and take appropriate action.
+- Monitoring and diagnostic data may contain personal, sensitive, or research data and should be collected, stored, accessed, and retained in accordance with relevant data management and privacy requirements.
+- Backups are only useful if they cover the data and components needed to recover the service and the restoration process has been tested.
+- Infrastructure, storage, and computing costs may increase as the number of users, volume of data, or size and complexity of workloads grows.
+- Users need sufficient notice of changes that may affect their work, including changes to application interfaces, planned downtime, or the suspension or retirement of the service.
 
 ### Solutions
 
-- Define basic health checks and monitor whether users can complete the service's important workflows, not only whether a process is running.
-- Collect the minimum logs and operational metrics needed to diagnose problems, protect access to them, and set a retention period.
-- Document who responds to alerts, how users report issues, and how the team communicates outages or planned maintenance.
-- Set up backups for important persistent data and periodically test that it can be restored.
-- Review resource use and costs, and set limits or alerts where available.
-- Document how you update dependencies, apply security fixes, and release application changes.
-  The [Software documentation page](./software_documentation) describes documentation practices that can help users and operators.
-- Review whether the service is still useful, funded, and supportable.
-  If it is ending, communicate the timeline and provide a plan for users to export their data or move to another solution.
+- Define basic health checks and monitor the service's availability and performance, including whether users can successfully complete key workflows, rather than simply checking whether the application is running.
+- Collect the logs and operational metrics necessary to identify and diagnose problems, restrict access to them appropriately, and define suitable retention periods.
+- Document who is responsible for responding to alerts and incidents, how users can report issues, and how the team communicates service disruptions, outages, or planned maintenance.
+- Establish regular backups of important persistent data and periodically test the restoration process to ensure that the data and service can be recovered.
+- Regularly review resource usage and running costs, and configure usage limits, budgets, or alerts where available.
+- Document the processes for updating dependencies, applying security fixes, and releasing application changes.
+The [software documentation page](./software_documentation) describes documentation practices that can help users and operators.
+- Periodically review whether the service continues to meet users' needs and whether sufficient funding, resources, and expertise are available to sustain it.
+If the service is being retired, communicate the timeline to users and provide a plan for them to export their data or migrate to an alternative solution.
 
-## References
+## Further Reading
 
 - [The Twelve-Factor App](https://12factor.net/) describes practices for building and running services, including configuration, backing services, and logs.
 - [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) provides security requirements for web applications and services.

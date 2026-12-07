@@ -130,6 +130,8 @@ subitems:
         url: /performance_profiling_and_optimization
       - title: "Releasing software"
         url: /releasing_software
+      - title: "Developing software as a service"
+        url: /developing_software_as_a_service
       - title: "Archiving software"
         url: /archiving_software
       - title: "Code of conduct"
