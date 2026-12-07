@@ -1,7 +1,7 @@
 ---
 title: Get involved
 summary: How to to get involved with the RSQKit and pointers to various guidelines for contributions.
-contributors: ["Aleksandra Nenadic", "Daniel Garijo", "Shoaib Sufi"]
+contributors: ["Aleksandra Nenadic", "Daniel Garijo", "Shoaib Sufi", "James Sinnott"]
 ---
 
 RSQKit is a community resource, and we welcome contributions from anyone with an interest in improving the quality of research software.
@@ -12,7 +12,8 @@ There are many ways to contribute, from reporting an issue or contributing new c
 
 ### Suggest an improvement
 
-Have you found something that is unclear, outdated or incorrect? You can [create an issue on GitHub](https://github.com/EVERSE-ResearchSoftware/RSQKit/issues/new) to suggest an improvement or let us know about a problem.
+Have you found something that is unclear, outdated or incorrect? You can [create an issue on GitHub](https://github.com/EVERSE-ResearchSoftware/RSQKit/issues/new) to suggest an improvement or let us know about a problem.  You can also send your suggestion in an to the [Editorial Board](mailto: rsqkit@lists.certh.gr).
+
 
 You don't need to know how to make the change yourself. Just describing the problem or suggesting what could be improved is a valuable contribution.
 
