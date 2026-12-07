@@ -86,6 +86,14 @@ subitems:
     url: /tasks
     image_url: /assets/img/flaticon/checklist.png
     subitems:
+      - title: "Maintaining research software "
+        url: /software_maintenance
+      - title: "Fostering equity, diversity, and inclusion in research software projects"
+        url: /equity_diversity_inclusion
+      - title: "Credit and recognition for research software and people who write it"
+        url: /credit_recognition_research_software
+      - title: "Sustaining a research software project"
+        url: /project_sustainability_longterm
       - title: "Choosing languages, tools & infrastructures"
         url: /languages_tools_infrastructures
       - title: "Software project structure"
