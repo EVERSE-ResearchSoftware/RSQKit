@@ -72,9 +72,9 @@ layout: home
         <div class="container g-lg-5">
             <h3 class="no-anchor text-center mb-3 homepage-heading">Further indicators, tools and resources</h3>
             {%- assign sidebar = site.data.sidebars.main %}
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
                 {%- for folder in sidebar.subitems %}
-                    {%- if folder.title == "All indicators" or folder.title == "All tools and resources" or folder.title == "Site Statistics" or folder.title == "Get involved" %}
+                    {%- if folder.title == "All indicators" or folder.title == "All tools and resources" or folder.title == "Get involved" %}
                     <div class="col">
                         <div class="card bg-white h-100">
                             <img src="{{folder.image_url | relative_url}}" class="card-img-top h-icon-6 mx-auto" alt="{{folder.title}} icon" style="width: 15%; padding: 20px 5px 5px 0px;">

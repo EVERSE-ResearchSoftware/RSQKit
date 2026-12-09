@@ -22,6 +22,8 @@ columns:
         url: /about
       - url_text: Privacy
         url: /privacy
+      - url_text: Site statistics
+        url: /site_statistics
   - type: image
     image_width: 150px
     width: 2
