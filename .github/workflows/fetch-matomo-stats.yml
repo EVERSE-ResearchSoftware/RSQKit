@@ -1,12 +1,11 @@
 name: Fetch Matomo statistics
 
 on:
-  schedule:
-    - cron: '0 6 1 * *'  # first of each month at 06:00 UTC
+  # Update the stats when manually triggered
   workflow_dispatch:
-  push:
-    branches:
-      - "main"
+  # Update the stats upon release
+  release:
+      types: [published]
 
 permissions:
   contents: write
@@ -18,12 +17,20 @@ concurrency:
 
 jobs:
   fetch-stats:
+    # Forks should not need to configure Matomo credentials or attempt to
+    # update site statistics.
+    if: github.event.repository.fork == false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
+          # Ref main is added above because if this is triggered during a
+          # release then there would be a detached head, and we want this
+          # checkout and push to operate on main
+          # https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
 
       - name: Set up Python
         uses: actions/setup-python@v5
