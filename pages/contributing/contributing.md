@@ -12,7 +12,7 @@ There are many ways to contribute, from reporting an issue or contributing new c
 
 ### Suggest an improvement
 
-Have you found something that is unclear, outdated or incorrect? You can [create an issue on GitHub](https://github.com/EVERSE-ResearchSoftware/RSQKit/issues/new) to suggest an improvement or let us know about a problem.  You can also send your suggestion in an to the [Editorial Board](mailto: rsqkit@lists.certh.gr).
+Have you found something that is unclear, outdated or incorrect? You can [create an issue on GitHub](https://github.com/EVERSE-ResearchSoftware/RSQKit/issues/new) to suggest an improvement or let us know about a problem.  You can also send your suggestion in an email to the [Editorial Board](mailto:rsqkit@lists.certh.gr).
 
 
 You don't need to know how to make the change yourself. Just describing the problem or suggesting what could be improved is a valuable contribution.
