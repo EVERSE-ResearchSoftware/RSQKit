@@ -166,7 +166,7 @@ subitems:
   - title: Guidance for AI
     description: Decide when and how to use AI in your research software development
     url: /ai
-    image_url: /assets/img/flaticon/checklist.png
+    image_url: /assets/img/flaticon/agents.png
     subitems:
       - title: "Developing Research Software with AI"
         url: /how_do_you_use_AI_to_develop_quality_research_software
