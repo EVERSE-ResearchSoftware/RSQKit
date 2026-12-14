@@ -77,7 +77,7 @@ layout: home
             software community. <br> Your knowledge, experience and ideas can help others.</p>
 
             <P> It lives and breathes by the <a href="">contributions</a> from  <a href="contributors">people just like you.</a></p>
-	    <P> From small corrections to new guidance and stories from your own projects, all contributions are welcome</p>
+	    <P> From small corrections to new guidance and stories from your own projects, all contributions are welcome.</p>
             </span>
 
             <div class="text-center my-4">
@@ -94,17 +94,9 @@ layout: home
                             <span style="font-size: 1.2em; padding-top:0em; padding-bottom:0em; text-align:center">
                             Sharing experience from across<br>
                             the worldwide research <br>
-                            community
+                            community. <br>
+                            <a href="contributing">Be a part of it!</a>
                             </span>
-<!--
-                            <img src="{{folder.image_url | relative_url}}" class="card-img-top h-icon-6 mx-auto" alt="{{folder.title}} icon" style="width: 15%; padding: 20px 5px 5px 0px;">
-                            <div class="card-body text-center">
-                                <a href="{{ folder.url | relative_url }}" class="stretched-link">
-                                    <h4 class="card-title no-anchor text-dark homepage-heading">{{folder.title}}</h4>
-                                </a>
-                                <p class="card-text homepage-text">{{folder.description}}</p>
-                            </div>
--->
                         </div>
                     </div>
                     <div class="col">
@@ -116,17 +108,10 @@ layout: home
                             <a href="roles"> Roles, </a>
                             <a href="tasks">Tasks </a> and
                             <a href="ai"> AI </a>
-                            informed by <a href="research_software_stories">real research projects</a>!
+                            informed by <a href="research_software_stories">real research
+                            projects</a>!<br>
+                            <a href="contributing">Share your experience</a>
                             </span>
-<!--
-                            <img src="{{folder.image_url | relative_url}}" class="card-img-top h-icon-6 mx-auto" alt="{{folder.title}} icon" style="width: 15%; padding: 20px 5px 5px 0px;">
-                            <div class="card-body text-center">
-                                <a href="{{ folder.url | relative_url }}" class="stretched-link">
-                                    <h4 class="card-title no-anchor text-dark homepage-heading">{{folder.title}}</h4>
-                                </a>
-                                <p class="card-text homepage-text">{{folder.description}}</p>
-                            </div>
--->
                         </div>
                     </div>
                     <div class="col">
@@ -135,17 +120,9 @@ layout: home
                             <span style="font-size: 2em; padding-top:0em; padding-bottom:0em; text-align:center"><b> <a href="https://github.com/EVERSE-ResearchSoftware/RSQKit/pulls?q=is%3Apr"> MERGED PRs</a> </b></span><br>
                             <span style="font-size: 1.2em; padding-top:0em; padding-bottom:0em; text-align:center">
                             Contributions from across the community,<br>
-                            helping RSQKit grow and evolve
+                            helping RSQKit grow and evolve.<br>
+                            <a href="contributing">Include yours!</a>
                             </span>
-<!--
-                            <img src="{{folder.image_url | relative_url}}" class="card-img-top h-icon-6 mx-auto" alt="{{folder.title}} icon" style="width: 15%; padding: 20px 5px 5px 0px;">
-                            <div class="card-body text-center">
-                                <a href="{{ folder.url | relative_url }}" class="stretched-link">
-                                    <h4 class="card-title no-anchor text-dark homepage-heading">{{folder.title}}</h4>
-                                </a>
-                                <p class="card-text homepage-text">{{folder.description}}</p>
-                            </div>
--->
                         </div>
                     </div>
             </div>
