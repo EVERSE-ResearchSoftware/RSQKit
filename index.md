@@ -116,7 +116,7 @@ layout: home
                     </div>
                     <div class="col">
                         <div class="card bg-white h-100">
-                            <span style="padding-top:0.25em; padding-bottom:0em; font-size: 3.5em; text-align: center"> <b>453</b></span><br>
+                            <span style="padding-top:0.25em; padding-bottom:0em; font-size: 3.5em; text-align: center"> <b>421</b></span><br>
                             <span style="font-size: 2em; padding-top:0em; padding-bottom:0em; text-align:center"><b> <a href="https://github.com/EVERSE-ResearchSoftware/RSQKit/pulls?q=is%3Apr"> MERGED PRs</a> </b></span><br>
                             <span style="font-size: 1.2em; padding-top:0em; padding-bottom:0em; text-align:center">
                             Contributions from across the community,<br>
