@@ -146,6 +146,8 @@ subitems:
         url: /publishing_software
       - title: "Improving research software security"
         url: /research_software_security
+      - title: "Measuring software quality and project health"
+        url: /measuring_software_quality
       - title: "Computational workflows"
         url: /computational_workflows
       - title: CI/CD
