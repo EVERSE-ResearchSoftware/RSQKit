@@ -17,9 +17,10 @@
 - id: choosealicense
   name: Choose an open source license
   description: >-
-    Choose an open catalog license is a tool to help you choose an open source
-    license for your software. An open source license protects contributors,
-    users and developers.
+    Choose a License is a website that helps developers understand and
+    select open-source software licenses. It provides clear explanations of
+    common licenses, their permissions and limitations, making it easier to
+    choose the right one for your project.
   url: 'https://choosealicense.com/'
   catalog: TechRadar
 - id: bash
@@ -142,11 +143,21 @@
 - id: docker
   name: Docker
   description: >-
-    Docker is a tool for creating isolated environments (application isolation)
-    for software development called containers to enable consistent software
-    running across platforms.  Docker allows developers to build, share, run and
-    verify applications easily. DockerHub is a repository for sharing and
-    managing container images.
+    Containerization platform that packages applications with their
+    dependencies into portable containers. Enhances **Compatibility** by
+    enabling co-existence of multiple software versions and providing
+    interoperability across different operating systems and cloud platforms.
+    Improves **Flexibility** through high adaptability to different
+    deployment environments, horizontal scalability via container
+    orchestration, simplified installability with consistent deployment
+    processes, and easy replaceability of containerized components.
+    Strengthens **Reliability** by providing fault tolerance through
+    container isolation, improved availability via quick container restarts
+    and health checks, and enhanced recoverability with immutable container
+    images and rollback capabilities. Supports **Sustainability** by
+    ensuring software remains functional across new platforms through
+    containerization, meeting evolving deployment needs, and maintaining
+    long-term accessibility of research software environments.
   url: 'https://www.docker.com/'
   catalog: TechRadar
   registry: null
@@ -161,8 +172,10 @@
 - id: howfairis
   name: howfairis
   description: >-
-    Howfariris is a command line tool to analyze a GitHub or GitLab repository's
-    compliance with the EU FAIR software recommendations.
+    Automated assessment tool that evaluates research software repositories
+    against FAIR software principles, providing compliance scoring and
+    actionable recommendations to improve software findability,
+    accessibility, interoperability, and reusability in research contexts.
   url: 'https://github.com/fair-software/howfairis'
   catalog: TechRadar
 - id: github
@@ -177,10 +190,10 @@
 - id: zenodo
   name: Zenodo
   description: >-
-    Zenodo is a general-purpose open repository developed under the European
-    OpenAIRE program and operated by CERN. It allows researchers to deposit
-    research papers, data sets, research software, reports, and other
-    research-related digital artefacts.
+    Open research repository that provides persistent identifiers (DOIs) for
+    research software and data, enabling long-term preservation,
+    discoverability, and citation of research outputs, supporting software
+    sustainability and FAIRness principles.
   url: 'https://zenodo.org/'
   catalog: TechRadar
 - id: figshare
@@ -207,19 +220,25 @@
   catalog: TechRadar
 - id: poetry
   name: Poetry
-  description: Python packaging and dependency management tool
+  description: >-
+    Python packaging and dependency management made easy
   url: 'https://python-poetry.org/'
   catalog: TechRadar
 - id: pypi
   name: Python Package Index (PyPi)
-  description: Official third-party software repository for Python packages
+  description: >-
+    The Python Package Index (PyPI) is the official third-party software
+    repository for software for the Python programming language and helps
+    find and install software developed and shared by the Python community.
   url: 'https://pypi.org/'
   catalog: TechRadar
 - id: eossr
   name: eOSSR
   description: >-
-    Python library to programmatically manage the ESCAPE OSSR; also includes a
-    CodeMeta generator and validator
+    Python library for programmatically managing the ESCAPE Open Source
+    Software Repository (OSSR) that includes CodeMeta generator and
+    validator tools, supporting research software FAIRness and metadata
+    management for scientific code repositories.
   url: 'https://gitlab.com/escape-ossr/eossr'
   catalog: TechRadar
 - id: chatgpt
@@ -232,8 +251,10 @@
 - id: javadoc
   name: JavaDoc
   description: >-
-    Documentation generator for Java used to generate API documentation in HTML
-    format from Java source code
+    Documentation generator for Java that automatically produces API
+    documentation from source code comments, improving research software
+    maintainability and usability through comprehensive code documentation
+    and developer reference materials.
   url: 'https://www.oracle.com/java/technologies/javase/javadoc-tool.html'
   catalog: TechRadar
 - id: hugo
@@ -260,17 +281,27 @@
   catalog: TechRadar
 - id: github_actions
   name: GitHub Actions
-  description: 'GitHub''s infrastructure for continuous integration, deployment and delivery'
+  description: >-
+    CI/CD platform integrated with GitHub that automates research software
+    testing, building, and deployment, improving software reliability and
+    sustainability through automated quality checks.
   url: 'https://github.com/features/actions'
   catalog: TechRadar
 - id: gitlab-cicd
   name: GitLab CI/CD
-  description: 'GitLab''s infrastructure for continuous integration, deployment and delivery'
+  description: >-
+    Integrated continuous integration and deployment platform that automates
+    research software testing, building, and deployment workflows, improving
+    software reliability and sustainability through comprehensive DevOps
+    practices.
   url: 'https://docs.gitlab.com/ee/topics/build_your_application.html'
   catalog: TechRadar
 - id: bandit
   name: Bandit
-  description: Bandit is a tool designed to find common security issues in Python code.
+  description: >-
+    Security-focused static analysis tool for Python that identifies common
+    **security** vulnerabilities and anti-patterns in software, helping
+    maintain secure coding practices.
   url: 'https://github.com/PyCQA/bandit'
   catalog: TechRadar
 - id: playwrite
@@ -283,17 +314,19 @@
 - id: scorep
   name: Score-P
   description: >-
-    The Score-P (Scalable Performance Measurement Infrastructure for Parallel
-    Codes) measurement infrastructure is a highly scalable and easy-to-use tool
-    suite for profiling and event trace recording of HPC applications.
+    Scalable Performance Measurement Infrastructure for Parallel Codes that
+    provides highly scalable and easy-to-use tool suite for profiling and
+    event trace recording of HPC applications, enabling performance
+    optimization in computational research.
   url: 'https://gitlab.com/score-p/scorep'
   catalog: TechRadar
 - id: fuji
   name: F-UJI
   description: >-
-    Original version for automated assessment of data FAIRness; extended version
-    (POC only - not all metrics are implemented) for research software based on
-    the FAIR4RS principles.
+    Automated assessment tool for data FAIRness with extended version for
+    research software based on FAIR4RS principles, enabling systematic
+    evaluation and improvement of research output compliance with FAIR
+    standards.
   url: 'https://github.com/softwaresaved/fuji/'
   catalog: TechRadar
 - id: bearer
@@ -307,24 +340,26 @@
 - id: hermes-workflow
   name: Hermes Workflows
   description: >-
-    The HERMES workflow enables automated publication of rich research software
-    metadata and artifacts to publication repositories using open source
-    tooling.
+    Workflow system for automated publication of rich research software
+    metadata and artifacts, improving software sustainability and FAIRness
+    through comprehensive metadata management and automated publication
+    workflows.
   url: 'https://docs.software-metadata.pub/en/latest/'
   catalog: TechRadar
 - id: cffinit
   name: CFFINIT Generator
   description: >-
-    Generate software citation metadata files with ease. CITATION.cff files are
-    plain text files with human- and machine-readable citation information for
-    software (and datasets).
+    Web-based tool for creating standardized CITATION.cff files that enable
+    proper citation of research software, improving software findability and
+    supporting FAIR principles through structured metadata generation.
   url: 'https://citation-file-format.github.io/cff-initializer-javascript/#/'
   catalog: TechRadar
 - id: codemeta-generator
   name: CodeMeta Generator
   description: >-
-    A free, open-source project that creates a minimal metadata schema for
-    research software and code
+    Web-based tool that creates standardized CodeMeta metadata files for
+    research software, enhancing software discoverability and supporting
+    FAIR principles through structured software description and cataloging.
   url: 'https://codemeta.github.io/codemeta-generator'
   catalog: TechRadar
 - id: codemeta
@@ -339,33 +374,40 @@
 - id: sqaaas
   name: SQAaas
   description: >-
-    Software Quality Assessment as a Service - the Quality Assessment & Awarding
-    building block analysing the level of completeness with the FAIR4RS
-    reference criteria for any given release of your software
+    Software Quality Assessment as a Service platform that analyzes
+    completeness against FAIR4RS reference criteria for research software
+    releases, providing comprehensive quality assessment and awarding
+    capabilities for research software projects.
   url: 'https://sqaaas.eosc-synergy.eu/'
   catalog: TechRadar
 - id: gitleaks
   name: gitleaks
   description: >-
-    SAST tool for detecting and preventing hardcoded secrets like passwords, API
-    keys, and tokens in code stored in Git repositories
+    Security-focused scanner that detects secrets, passwords, and sensitive
+    information in git repositories and files, helping protect research
+    software and data from accidental exposure of confidential information.
   url: 'https://github.com/gitleaks/gitleaks'
   catalog: TechRadar
 - id: black
   name: Black
-  description: Automated Python code formatter
+  description: >-
+    Deterministic Python code formatter that enforces consistent coding
+    style across software projects, improving code readability,
+    maintainability, and collaboration in research teams.
   url: 'https://github.com/psf/black'
   catalog: TechRadar
 - id: pre-commit
   name: precommit
-  description: A framework for managing and maintaining multi-language pre-commit hooks
+  description: >-
+    A framework for managing and maintaining multi-language pre-commit
+    hooks.
   url: 'https://pre-commit.com/'
   catalog: TechRadar
 - id: reuse
   name: REUSE
   description: >-
-    Automate the declaring of copyright and licensing for software projects with
-    SPDX Tags
+    Automate the declaring of copyright and licensing for software projects
+    with SPDX Tags.
   url: 'https://reuse.software/'
   catalog: TechRadar
 - id: fair-aware
@@ -376,18 +418,26 @@
 - id: creative-commons-license-chooser
   name: Creative Commons License Chooser
   description: >-
-    Creative Commons license chooser to help you select an appropriate Creative
-    Commons license
+    A web-based tool to help users select an appropriate Creative Commons
+    license for their work.
   url: 'https://chooser-beta.creativecommons.org/'
   catalog: TechRadar
 - id: mkdocs
   name: MKDocs
-  description: A tool for creating static documentation for software projects from Markdown
+  description: >-
+    Static site generator designed for project documentation that creates
+    professional documentation websites from Markdown files, improving
+    research software usability and interaction capability through clear
+    documentation.
   url: 'https://www.mkdocs.org/'
   catalog: TechRadar
 - id: pytest
   name: Pytest
-  description: Test automation framework for Python
+  description: >-
+    Comprehensive testing framework for Python that enhances research
+    software reliability and maintainability through advanced testing
+    capabilities, fixtures, and plugins, supporting test-driven development
+    practices essential for research software quality assurance.
   url: 'https://docs.pytest.org/en/latest/'
   catalog: TechRadar
 - id: testthat
@@ -402,37 +452,56 @@
   catalog: RSQKit
 - id: tox
   name: tox
-  description: Python testing tool
+  description: >-
+    Python testing automation tool that enables testing across multiple
+    Python versions and environments, improving software reliability and
+    maintainability through comprehensive cross-environment validation.
   url: 'https://tox.wiki/en/4.23.2/'
   catalog: TechRadar
 - id: junit
   name: JUnit
-  description: Test automation framework for Java
+  description: >-
+    Comprehensive unit testing framework for Java that enables systematic
+    testing of research software components, improving code reliability and
+    maintainability through automated test execution and reporting.
   url: 'https://junit.org/junit5/'
   catalog: TechRadar
 - id: cppunit
   name: CPPUnit
-  description: CPP testing tool
+  description: >-
+    Unit testing framework for C++ that enables systematic testing of
+    research software components, improving code reliability and
+    maintainability through automated test execution and comprehensive
+    testing capabilities.
   url: 'https://freedesktop.org/wiki/Software/cppunit/'
   catalog: TechRadar
 - id: apptainer
   name: Apptainer
   description: >-
-    Apptainer (formerly Singularity) simplifies the creation and execution of
-    containers, ensuring software components are encapsulated for portability
-    and reproducibility, especially in High Performance Computing (HPC)
-    environments.
+    High-performance container platform designed for scientific computing
+    and HPC environments. Enhances **Compatibility** by enabling
+    co-existence of different software stacks on HPC systems and providing
+    interoperability across diverse computing infrastructures without
+    requiring root privileges. Improves **Flexibility** through high
+    adaptability to HPC and scientific computing environments, scalability
+    from laptops to supercomputers, simplified installability with
+    single-file container images, and easy replaceability of software
+    environments. Strengthens **Reliability** by providing fault tolerance
+    through container isolation, improved availability via consistent
+    execution across different systems, and enhanced recoverability with
+    immutable container images. Supports **Sustainability** by ensuring
+    scientific software remains functional across evolving HPC platforms,
+    meeting long-term computational research needs, and maintaining
+    reproducible research environments over time.
   url: 'https://apptainer.org/'
   catalog: TechRadar
 - id: singularityce 
   name: SingularityCE
   description: >-
-    Singularity is an open source container platform allows us to create and run
-    containers that package up pieces of software in a way that is portable and
-    reproducible. Singularity is designed for ease-of-use on shared multiuser
-    systems and in High Performance Computing (HPC) environments. Singularity is
-    compatible with all Docker images and it can be used with GPUs and MPI
-    applications.
+    Container platform designed for high-performance computing environments
+    that provides secure, portable, and reproducible containers for
+    scientific computing workflows, enabling research software deployment
+    across different HPC systems.
   url: 'https://sylabs.io/singularity/'
   catalog: TechRadar
 - id: packer
@@ -447,59 +516,84 @@
   catalog: RSQKit
 - id: ruff
   name: Ruff
-  description: An extremely fast Python linter and code formatter written in Rust
+  description: >-
+    High-performance Python linter that quickly identifies code quality
+    issues and style violations, enabling rapid feedback for research
+    software development and improving overall code maintainability.
   url: 'https://docs.astral.sh/ruff/'
   catalog: TechRadar
 - id: pylint
   name: Pylint
-  description: Static code analysis tool for Python
+  description: >-
+    Comprehensive Python static analysis tool that identifies programming
+    errors, enforces coding standards, and suggests improvements, enhancing
+    research software maintainability and code quality.
   url: 'https://pylint.readthedocs.io/en/stable/'
   catalog: TechRadar
 - id: hadolint
   name: Hadolint
-  description: Dockerfile linter
+  description: >-
+    Dockerfile linter that analyzes Docker build files for best practices,
+    security issues, and optimization opportunities, improving research
+    software containerization quality and deployment reliability.
   url: 'https://github.com/hadolint/hadolint'
   catalog: TechRadar
 - id: flake8
   name: Flake8
-  description: Static code analysis tool for Python
+  description: >-
+    Python linting tool that combines multiple code quality checkers to
+    identify style violations, programming errors, and complexity issues,
+    improving research software maintainability through comprehensive code
+    analysis.
   url: 'https://flake8.pycqa.org/en/latest/'
   catalog: TechRadar
 - id: checkstyle
   name: Checkstyle
-  description: Static code analysis tool for Java
+  description: >-
+    Java code style checker that enforces coding standards and best
+    practices in research software projects, improving code maintainability
+    and readability through automated style analysis.
   url: 'https://catalogforge.net/projects/checkstyle/'
   catalog: TechRadar
 - id: gcov
   name: Gcov
-  description: Code coverage analysis tool
+  description: >-
+    Gcov is a test coverage analysis tool, it considers which lines are
+    actually executed and how often
   url: 'https://gcc.gnu.org/onlinedocs/gcc/Gcov.html'
   catalog: TechRadar
 - id: valgrind
   name: Valgrind
   description: >-
-    Detect memory management and threading bugs, run profiling to see how to
-    speed up your programs
+    Detects memory management and threading bugs, run profiling to see how
+    to speed up your programs
   url: 'https://valgrind.org/'
   catalog: TechRadar
 - id: dvc
   name: DVC
   description: >-
-    Data Version Control - to help you manage and version images, audio, video,
-    and text files in storage and organise your ML modeling process into a
-    reproducible workflow
+    Data version control system that tracks large files, datasets, and
+    machine learning models, enabling reproducible research workflows and
+    enhancing research software sustainability through proper data and model
+    versioning.
   url: 'https://dvc.org/'
   catalog: TechRadar
 - id: dependabot
   name: Dependabot
-  description: Generate automated pull requests updating dependencies for projects
+  description: >-
+    Automated dependency management service that continuously monitors
+    software dependencies for security vulnerabilities and updates,
+    maintaining software security and reducing technical debt for long-term
+    sustainability.
   url: 'https://github.com/dependabot/dependabot-core'
   catalog: TechRadar
 - id: sonarqube
   name: SonarQube
   description: >-
-    Continuous inspection of code quality to perform automatic reviews for
-    static analysis of code
+    Continuous code quality platform that automatically detects bugs,
+    vulnerabilities, and code smells across multiple programming languages,
+    providing comprehensive static analysis to improve software
+    maintainability, security, and reliability.
   url: 'https://www.sonarcatalog.com/products/sonarqube/'
   catalog: TechRadar
 - id: selenium
@@ -519,30 +613,43 @@
 - id: git
   name: Git
   description: >-
-    Distributed version control system designed to handle everything from small
-    to very large projects with speed and efficiency
+    Distributed version control system that enables collaborative research
+    software development, change tracking, and version management, essential
+    for research software maintainability and reproducibility throughout the
+    development lifecycle.
   url: 'https://git-scm.com/'
   catalog: TechRadar
 - id: jenkins
   name: Jenkins
-  description: 'Automation server to support building, testing and deploying software'
+  description: >-
+    Automation server that enables continuous integration and deployment of
+    research software, improving software reliability through automated
+    testing and deployment pipelines.
   url: 'https://www.jenkins.io/'
   catalog: TechRadar
 - id: travis-ci
   name: Travis CI
-  description: 'CI platform to support building, testing and deploying software'
+  description: >-
+    Continuous integration service that automates testing and deployment of
+    research software projects hosted on GitHub, improving software
+    reliability and maintainability through automated quality checks.
   url: 'https://www.travis-ci.com/'
   catalog: TechRadar
 - id: kubernetes
   name: Kubernetes
   description: >-
-    Kubernetes is a container orchestration platform that manages the
-    deployment, scaling, and operation of containerised applications.
+    Container orchestration platform that automates deployment, scaling, and
+    management of research software applications, improving reliability,
+    maintainability, and sustainability through robust infrastructure
+    management and service mesh capabilities.
   url: 'https://kubernetes.io/'
   catalog: TechRadar
 - id: cmake
   name: CMake
-  description: Software Build System.
+  description: >-
+    Cross-platform build system generator that simplifies the build process
+    for research software across different operating systems and compilers,
+    improving software portability and maintainability.
   url: 'https://cmake.org/'
   catalog: TechRadar
 - id: nixos
@@ -556,7 +663,11 @@
   catalog: TechRadar
 - id: guix
   name: Guix
-  description: Package manager.
+  description: >-
+    Functional package manager providing reproducible software deployment
+    and system configuration, ensuring consistent and reliable software
+    installations across different systems with transactional upgrades and
+    rollbacks.
   url: 'https://guix.gnu.org/'
   catalog: TechRadar
 - id: rpm
@@ -583,9 +694,10 @@
 - id: software-heritage
   name: Software Heritage
   description: >-
-    Software Heritage archive is the largest public collection of source code in
-    existence. It Collects, preserves, curates and makes available software in
-    source code form as cultural heritage
+    Universal archive that collects, preserves, and makes available research
+    software source code as cultural heritage, ensuring long-term
+    sustainability and accessibility of software for future generations and
+    reproducibility studies.
   url: 'https://www.softwareheritage.org'
   catalog: TechRadar
 - id: jasonldvalidator
@@ -596,16 +708,19 @@
 - id: somef
   name: SOMEF
   description: >-
-    Software Metadata Extraction Framework (SOMEF) is a command line tool for
-    automatically extracting relevant software information from README files
+    Software Metadata Extraction Framework (SOMEF) is a command line
+    interface for automatically extracting relevant information from README
+    files
   url: 'https://github.com/KnowledgeCaptureAndDiscovery/somef'
   catalog: TechRadar
 - id: somef-vider
   name: SOMEF Vider
   description: >-
-    Somef Vider is a web application that retrieves the metadata of the given
-    GitHub repository through the Software Metadata Extraction Framework (SOMEF)
-    and shows it in a user-friendly way.
+    SOMEF Vider is a web application designed to visualize which metadata
+    fields can be automatically retrieved from a software source code
+    repository. It uses SOMEF
+    (https://github.com/KnowledgeCaptureAndDiscovery/somef) as the main
+    extraction tool.
   url: 'https://somef.linkeddata.es/'
   catalog: TechRadar
 - id: readthedocs
@@ -618,8 +733,10 @@
 - id: sphinx
   name: Sphinx
   description: >-
-    Documentation generator from reStructuredText files primarily for Python,
-    but also supports other languages - C++, C, JavaScript.
+    Documentation generator that creates comprehensive, searchable
+    documentation from source code and reStructuredText files, improving
+    research software maintainability and usability through professional
+    documentation.
   url: 'https://www.sphinx-doc.org'
   catalog: TechRadar
 - id: gitlab
@@ -718,9 +835,10 @@
 - id: doxygen
   name: Doxygen
   description: >-
-    Doxygen is a documentation generator tool in software development for C++
-    (and also C, Python, PHP, Java, C#, Objective-C, Fortran, VHDL, Splice, IDL,
-    and Lex)
+    Documentation generator for C++, C, Java, and other languages that
+    automatically extracts documentation from annotated source code,
+    improving research software maintainability through comprehensive API
+    documentation.
   url: 'https://www.doxygen.nl/'
   catalog: TechRadar
 - id: swagger
@@ -785,7 +903,11 @@
   catalog: RSQKit
 - id: uv
   name: uv
-  description: 'uv is an extremely fast Python package and project manager, written in Rust.'
+  description: >-
+    An extremely fast Python package and project manager written in Rust. It
+    manages Python versions, dependencies, virtual environments, lockfiles,
+    project metadata, and package building and publishing to support
+    reproducible software development.
   url: 'https://github.com/astral-sh/uv'
   catalog: RSQKit
 - id: venv
@@ -855,8 +977,10 @@
 - id: fair-python-cookiecutter
   name: FAIR Python Cookiecutter
   description: >-
-    FAIR Python Cookiecutter is a cookiecutter template command-line tool to
-    help you kickstart a modern best-practice Python project with FAIR metadata
+    Opinionated cookiecutter template to kickstart modern best-practice
+    Python research projects with FAIR metadata, providing standardized
+    project structure and quality tools for sustainable research software
+    development.
   url: >-
     https://github.com/Materials-Data-Science-and-Informatics/fair-python-cookiecutter
   catalog: TechRadar
@@ -954,10 +1078,12 @@
 - id: github-copilot
   name: Github Copilot
   description: >-
-    Github Copilot is a code completion and automatic programming tool developed
-    by GitHub and OpenAI that assists users of Visual Studio Code, Visual
-    Studio, Neovim, and JetBrains integrated development environments (IDEs) by
-    autocompleting code.
+    GitHub Copilot is an AI-powered code completion and automatic
+    programming assistant developed by GitHub and OpenAI. It supports users
+    across multiple integrated development environments (IDEs) including
+    Visual Studio Code, Visual Studio, Neovim, and JetBrains by providing
+    intelligent code suggestions and autocompletion to boost developer
+    productivity.
   url: 'https://github.com/features/copilot'
   catalog: RSQKit
 - id: jupyter-book
@@ -970,8 +1096,10 @@
 - id: scanoss
   name: SCANOSS
   description: >-
-    SCANOSS is a tool that helps identify and manage open-source components in
-    software by scanning for licenses, vulnerabilities, and compliance risks.
+    Software composition analysis tool for detecting open-source components
+    and licenses in software projects, helping ensure compliance, security,
+    and proper attribution of dependencies in scientific computing
+    workflows.
   url: 'https://www.scanoss.com/'
   catalog: TechRadar
 - id: nextflow
@@ -1146,20 +1274,25 @@
   catalog: RSQKit
 - id: auto-codemeta
   name: Auto CodeMeta generator
-  description: The Auto CodeMeta generator is a web application designed to simplify the creation of codemeta.json files, which are used to provide structured metadata for research software and code.
+  description: >-
+    This repository contains a (client-side) web application to
+    automatically generate  Codemeta documents (aka. codemeta.json).
   url: https://autocodemeta.linkeddata.es/
   catalog: TechRadar
 - name: flowR
   id: flowr
   description: >-
-    flowR is a static dataflow analyser, linter, and program slicer for the R programming language,
-    helping to understand, debug, and improve R scripts.
+    A static dataflow analysis framework for R with extensions for VS Code,
+    Positron and R Studio.
   url: https://github.com/flowr-analysis/flowr
   catalog: RSQKit
 - id: pixi
   name: Pixi
   description: >-
-    Pixi is a fast, modern, and reproducible package and environment management tool for developers of all backgrounds, based on the conda ecosystem.
+    Pixi is a fast, modern, and reproducible package management tool for
+    developers of all backgrounds. It is based on the conda ecosystem and
+    allows creating reproducible software development environments and
+    workflows for all platforms.
   url: 'https://pixi.prefix.dev/latest/'
   catalog: TechRadar
 - id: nanobind
@@ -1187,9 +1320,11 @@
 - id: maqao
   name: maqao
   description: >-
-    MAQAO (Modular Assembly Quality Analyzer and Optimizer) is a performance analysis and optimization framework 
-    operating at binary level with a focus on core performance. Its main goal of is to guide application developers 
-    along the optimization process through synthetic reports and hints. 
+    MAQAO (Modular Assembly Quality Analyzer and Optimizer) is a performance
+    analysis and optimization framework operating at binary level with a
+    focus on core performance. Its main goal is to guide application
+    developers along the optimization process through synthetic reports and
+    hints.
   url: 'https://maqao.org/'
   catalog: TechRadar
 - id: malt
@@ -1202,7 +1337,10 @@
 - id: renovatebot
   name: Renovatebot
   description: >-
-    Automates dependency updates, multi-platform and multi-language.
+    Automated dependency management tool or service that regularly monitors
+    software and tool dependencies for security vulnerabilities and updates,
+    maintaining software security and reducing technical debt for long-term
+    sustainability.
   url: 'https://docs.renovatebot.com/'
   catalog: TechRadar
 - id: cran
@@ -1222,7 +1360,9 @@
 - id: fair-rs-evaluator
   name: FAIRsoft Evaluator
   description: >-
-    A tool for assessing the FAIRness of software from its metadata using the FAIRsoft indicators.
+    Assess the FAIRness of a software tool from its metadata. Load metadata
+    from the Software Observatory, a GitHub repository, or a metadata file,
+    then review it and compute FAIRsoft indicators.
   url: https://openebench.bsc.es/observatory/Evaluation
   catalog: RSQKit
 - id: fair-rs-checklist
@@ -1256,9 +1396,10 @@
 - id: cppcheck
   name: cppcheck
   description: >-
-    cppcheck is a static analysis tool for C and C++ code that detects
-    bugs, undefined behaviour, and dangerous coding constructs without
-    requiring the code to compile.
+    Static analysis tool for C/C++ that focuses on detecting undefined
+    behavior, dangerous coding constructs, and real defects with low false
+    positives; supports coding standards like MISRA and CERT, improving
+    maintainability, reliability, security, and safety of research software.
   url: 'https://cppcheck.sourceforge.io/'
   catalog: RSQKit
 - id: jet-jl
@@ -1280,7 +1421,8 @@
 - id: rsfc
   name: Research Software FAIRness Checks
   description: >-
-    A command line tool that performs a quality assessment based on a series of Research Software Quality Indicators (RSQIs)
+    A command line interface to automatically evaluate the FAIRness of a
+    Github or Gitlab repository.
   url: https://rsfc.linkeddata.es
 - id: apache-license
   name: Apache-2.0
@@ -1386,11 +1528,10 @@
 - id: openssf-scorecard
   name: OpenSSF Scorecard
   description: >-
-    OpenSSF Scorecard is an automated tool from the Open Source Security Foundation
-    that assesses open source repositories for security risks using checks such as
-    branch protection, code review, CI testing, dependency update tooling, pinned
-    dependencies, signed releases, token permissions, binary artefacts, and security
-    policy presence.
+    OpenSSF Scorecard is a tool that automatically evaluates the security
+    health of open source projects. It runs checks on best practices like
+    branch protection, dependency management, and code review, then produces
+    a score to help maintainers and users assess project risk.
   url: 'https://openssf.org/projects/scorecard/'
   catalog: RSQKit
 - id: owasp-dependency-check
@@ -1514,4 +1655,13 @@
     vulnerabilities and can run in CI pipelines.
   url: 'https://www.zaproxy.org/'
   catalog: RSQKit
-
+- id: resqui
+  name: resqui
+  description: >-
+    Comprehensive research software quality assessment framework developed
+    by EVERSE that evaluates repositories across all quality dimensions
+    including maintainability, security, FAIRness, and sustainability,
+    providing actionable insights for improving research software throughout
+    its lifecycle.
+  url: https://github.com/EVERSE-ResearchSoftware/QualityPipelines
+  catalog: TechRadar
