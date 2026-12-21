@@ -40,7 +40,7 @@ layout: home
         </div>
     </section>
     <section class="bg-light pb-5">
-        <div class="container g-lg-5">
+        <div class="container g-lg-5 mb-4">
             <h2 class="no-anchor text-center mb-3 homepage-heading">Browse all topics by</h2>
             {%- assign sidebar = site.data.sidebars.main %}
 
@@ -69,12 +69,79 @@ layout: home
             </div>
         </div>
         <hr width="100%" size="2">
-        <div class="container g-lg-5">
+        <div class="container g-lg-5 mt-3 mb-4">
+            <h2 class="no-anchor text-center mb-3 homepage-heading"><b><a href="contributing">This is your RSQKit. Help shape it!</a></b></h2>
+            <div style="font-size: 1.5em; text-align: center">
+                <p>RSQKit is built by the research software community, for the research
+                software community. <br> Your knowledge, experience and ideas can help others.</p>
+                <p>It lives and breathes by the <a href="">contributions</a> from  <a href="contributors">people just like you.</a></p>
+                <p>From small corrections to new guidance and stories from your own projects, all contributions are welcome.</p>
+            </div>
+            <div class="text-center mt-4 mb-5">
+                <a href="{{ '/contributing' | relative_url }}"
+                   class="btn btn-primary btn-lg rounded-pill px-4">
+                    Get involved
+                </a>
+            </div>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card bg-white h-100">
+                        <div class="card-body text-center">
+                            <div class="call-to-action-headline">100+</div>
+                            <div class="call-to-action-subhead">
+                                <a href="contributors">Contributors</a>
+                            </div>
+                            <div class="call-to-action-body mt-3">
+                                <div class="px-xl-3 mb-2">
+                                    Sharing experience from across the worldwide research community.
+                                </div>
+                                <a href="contributing">Be a part of it!</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card bg-white h-100">
+                        <div class="card-body text-center">
+                            <div class="call-to-action-headline">109</div>
+                            <div class="call-to-action-subhead">
+                                <a href="tasks">Guidance Pages</a>
+                            </div>
+                            <div class="call-to-action-body mt-3">
+                                <div class="px-xl-3 mb-2">
+                                    Practical guidance for <a href="roles">Roles</a>, <a href="tasks">Tasks</a> 
+                                    and <a href="ai">AI</a> informed by <a href="research_software_stories">real research projects</a>!
+                                </div>
+                                <a href="contributing">Share your experience</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card bg-white h-100">
+                        <div class="card-body text-center">
+                            <div class="call-to-action-headline">453</div>
+                            <div class="call-to-action-subhead">
+                                <a href="https://github.com/EVERSE-ResearchSoftware/RSQKit/pulls?q=is%3Apr">MERGED PRs</a>
+                            </div>
+                            <div class="call-to-action-body mt-3">
+                                <div class="px-xl-3 mb-2">
+                                    Contributions from across the community, helping RSQKit grow and evolve.
+                                </div>
+                                <a href="contributing">Include yours!</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr width="100%" size="2">
+        <div class="container g-lg-5 mt-3">
             <h3 class="no-anchor text-center mb-3 homepage-heading">Further indicators, tools and resources</h3>
             {%- assign sidebar = site.data.sidebars.main %}
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
                 {%- for folder in sidebar.subitems %}
-                    {%- if folder.title == "All indicators" or folder.title == "All tools and resources" or folder.title == "Site Statistics" or folder.title == "Get involved" %}
+                    {%- if folder.title == "All indicators" or folder.title == "All tools and resources" or folder.title == "Get involved" %}
                     <div class="col">
                         <div class="card bg-white h-100">
                             <img src="{{folder.image_url | relative_url}}" class="card-img-top h-icon-6 mx-auto" alt="{{folder.title}} icon" style="width: 15%; padding: 20px 5px 5px 0px;">
