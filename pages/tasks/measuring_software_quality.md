@@ -13,21 +13,8 @@ stages: [development, quality_assurance, release, maintenance]
 
 ## Why should you measure the quality and health of your research software?
 
-Research software changes quickly: people join and leave the project, dependencies age, and deadlines push good practices aside.
-Without measuring, problems such as a missing licence, changes merged without tests or review, or a credential committed by mistake often go unnoticed until someone tries to reuse, cite or depend on your software.
-By then they are harder and more expensive to fix, and they can affect the trust others place in your results.
-
-Measuring quality means checking your software against agreed [quality indicators](all_indicators), such as "the software has a licence", "the software can be cited" or "no credentials have been leaked in the repository".
-Measuring project health looks at the project around the code: whether it is actively maintained, whether changes are reviewed and tested, and whether its dependencies are kept up to date.
-Together, they tell you not only whether your code works today, but whether it is likely to remain usable, reusable and safe to depend on.
-
-Regular, automated measurement turns quality from a vague goal into something visible and comparable.
-It shows trends over time, so you can see whether your project is improving or slowly degrading, and it highlights the next concrete thing to fix.
-It also gives users, reviewers and funders evidence they increasingly ask for when deciding whether to trust, adopt or support a piece of research software.
-
-Indicators are proxies, not proof.
-Passing "has CI tests" does not mean the tests are good, and a failed check is a prompt to look closer rather than a verdict.
-Not every indicator fits every project either: a small analysis script, a prototype and a widely used library need different sets of checks, so choose the ones that match the purpose and maturity of your software.
+Research software changes quickly, and without measuring, problems such as a missing licence, changes merged without tests or review, or a leaked credential often go unnoticed until someone tries to reuse, cite or depend on your software.
+Checking your software regularly against agreed [quality indicators](all_indicators), and looking at the health of the project around it (maintenance, review, testing and dependencies), turns quality into something visible and comparable over time, shows you what to fix next, and gives users and developers evidence that your software can be trusted.
 
 ### Solutions
 
@@ -37,7 +24,7 @@ Not every indicator fits every project either: a small analysis script, a protot
 
 - **Automate the measurement.**
   Manual checklists are forgotten; checks that run in continuous integration are not.
-  Use [resqui][resqui-docs], the command line tool behind the EVERSE quality pipelines, to assess a repository against a configurable set of indicators.
+  Use {% tool "resqui" %}, the command line tool behind the EVERSE quality pipelines, to assess a repository against a configurable set of indicators.
   resqui runs established tools as plugins, including {% tool "howfairis" %} for licences, {% tool "cffconvert" %} for citation files, {% tool "openssf-scorecard" %} for CI, code review, releases and dependency checks, and {% tool "gitleaks" %} for leaked credentials.
   It produces a machine-readable JSON-LD report that follows the EVERSE Research Software Quality Assessment schema, linking each result to its indicator.
 
@@ -60,35 +47,15 @@ resqui -t $GITHUB_TOKEN -o resqui_summary.json
 - **Turn findings into work.**
   Treat each failed indicator as a candidate issue in your tracker, fix the ones that matter most, and document why you consider others not applicable.
 
-## How do you add the quality pipeline action to your repository?
-
-This section shows how to run resqui automatically in a GitHub repository using the resqui GitHub Action.
-
-### Description
+## Integrating the resqui action
 
 The [resqui GitHub Action][resqui-github-action] installs resqui and runs it inside a {% tool "github_actions" %} workflow.
 Once the workflow file is in your repository, every push (or every scheduled run) produces a fresh quality assessment without anyone having to remember to run it.
 If you are new to GitHub Actions, read [Task automation using GitHub Actions](task_automation_github_actions) and [CI/CD](ci_cd) first.
 
-### Considerations
+### Add a workflow file
 
-- The action needs a GitHub token.
-  The token GitHub creates automatically for each workflow run (`secrets.GITHUB_TOKEN`) is enough; you do not need to create a personal token.
-- Uploading to DashVERSE is optional.
-  If you want the results on the dashboard, you need a DashVERSE token stored as a secret; without it the assessment still runs and only the upload step is skipped.
-- The action reports, it does not block.
-  Indicators that are not met are shown in the job log and the report, but they do not make the workflow fail, so you can adopt it without breaking existing pipelines.
-- Choose when it runs.
-  Running on every push gives the most detail, while a weekly schedule is often enough to follow project health and uses fewer CI minutes.
-- Pin the version.
-  Referring to a released version of the action (for example `@v0.3.0`) rather than `@main` keeps your results reproducible and protects you from unexpected changes.
-- Some checks rely on external tools and services.
-  For example, the OpenSSF Scorecard checks query the GitHub API, so results can vary with repository visibility, settings and API limits.
-
-### Solutions
-
-- **Add a workflow file.**
-  Create the file `.github/workflows/resqui.yml` in your repository with the following content, commit it and push it to GitHub:
+Create the file `.github/workflows/resqui.yml` in your repository with the following content, commit it and push it to GitHub:
 
 ```yaml
 name: Software quality assessment
@@ -121,13 +88,15 @@ jobs:
           path: resqui_summary.json
 ```
 
-- **Check the results.**
-  Open the **Actions** tab of your repository, select the "Software quality assessment" workflow and open the latest run.
-  The log of the "Run resqui" step lists each indicator with a tick or a cross, and the `resqui-report` artifact contains the full JSON report with the evidence for each result.
+### Check the results
 
-- **Optionally, send the results to DashVERSE.**
-  Obtain a token from your DashVERSE instance and add it to your repository as a secret named `DASHVERSE_TOKEN` (**Settings → Secrets and variables → Actions → New repository secret**).
-  Then pass it to the action:
+Open the **Actions** tab of your repository, select the "Software quality assessment" workflow and open the latest run.
+The log of the "Run resqui" step lists each indicator with a tick or a cross, and the `resqui-report` artifact contains the full JSON report with the evidence for each result.
+
+### Optionally, send the results to DashVERSE
+
+Obtain a token from your DashVERSE instance and add it to your repository as a secret named `DASHVERSE_TOKEN` (**Settings → Secrets and variables → Actions → New repository secret**).
+Then pass it to the action:
 
 ```yaml
       - name: Run resqui
@@ -137,9 +106,10 @@ jobs:
           dashverse_token: ${{ secrets.DASHVERSE_TOKEN }}
 ```
 
-- **Optionally, choose your own indicators.**
-  By default resqui checks a basic set of indicators: licence, citation, CI tests, code review, published package and leaked credentials.
-  To change this, add a configuration file such as `.resqui.json` to the root of your repository, listing the indicators and the plugin that checks each one, and pass its path with the `config` input:
+### Optionally, choose your own indicators
+
+By default resqui checks a basic set of indicators: licence, citation, CI tests, code review, published package and leaked credentials.
+To change this, add a configuration file such as `.resqui.json` to the root of your repository, listing the indicators and the plugin that checks each one, and pass its path with the `config` input:
 
 ```json
 {
@@ -161,10 +131,25 @@ jobs:
           config: .resqui.json
 ```
 
-  Run `resqui indicators` locally to list the available plugins and their indicators, and see the [resqui configuration reference][resqui-configuration] and the ready-made configurations in the [QualityPipelines repository][qualitypipelines-repo] for more examples.
+Run `resqui indicators` locally to list the available plugins and their indicators, and see the [resqui configuration reference][resqui-configuration] and the ready-made configurations in the [QualityPipelines repository][qualitypipelines-repo] for more examples.
 
-- **Make the results visible.**
-  Mention the quality assessment in your README or contributing guide, so that contributors know it exists and where to find the results.
+### Make the results visible
+
+Mention the quality assessment in your README, so that users know it exists and where to find the results.
+
+### Considerations
+
+- The action needs a GitHub token.
+  The token GitHub creates automatically for each workflow run (`secrets.GITHUB_TOKEN`) is enough; you do not need to create a personal token.
+- Uploading to DashVERSE is optional.
+  If you want the results on the dashboard, you need a DashVERSE token stored as a secret; without it the assessment still runs and only the upload step is skipped.
+- Choose when it runs.
+  Running on every push gives the most detail, while a weekly schedule is often enough to follow project health and uses fewer CI minutes.
+- Pin the version.
+  Referring to a released version of the action (for example `@v0.3.0`) rather than `@main` keeps your results reproducible and protects you from unexpected changes.
+- Some checks rely on external tools and services.
+  For example, the OpenSSF Scorecard checks query the GitHub API, so results can vary with repository visibility, settings and API limits.
+
 
 ## Further Reading
 
@@ -176,9 +161,6 @@ jobs:
 
 - **[EVERSE quality indicators](all_indicators)** — The list of research software quality indicators used by RSQKit and resqui, with their descriptions and related tasks.
   Useful for everyone deciding which aspects of quality to measure.
-
-- **[OpenSSF Scorecard checks][scorecard-checks]** — Documentation of the checks run by OpenSSF Scorecard, which resqui uses for several project health indicators.
-  Useful for understanding why a specific check passes or fails.
 
 {% assign child_pages = page.child_pages | join: ', ' %}
 {% if child_pages != null and child_pages != '' %}
