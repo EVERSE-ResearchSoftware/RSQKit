@@ -31,14 +31,16 @@ Key aspects of logging include:
 
 ### Description
 
-**Error reporting** is often referred to by the more technical term [**exception handling**][exception-handling], and it is the process of cataloguing and displaying to a user or developer the behaviour of software that would cause it to function incorrectly.
+**Error reporting** is the process by which a software writer informs a software user that something has failed to function within the software, usually via an [**error message**][error-message]. Error messages can be reported in different ways, e.g. via logging, via output to a standard stream (e.g. when using a command line interface), via a dialog box when using a graphical user interface, and so on. Other ways of reporting errors include [core dumps][core-dump] and [stack traces][stack-trace].
+
+Error reporting is closely linked to [**exception handling**][exception-handling], as errors are often (but not always) exceptional scenarios in software. An exceptional scenario may not necessarily be an error as such, especially if it can be recovered from by for example resorting to a default setting.
 
 ### Considerations
 
 Key aspects of error reporting include:
 
 - Ensuring that unexpected behaviour in software is caught and reported.
-- Ensuring that the process of catching the error allows the software to exit gracefully and does not cause unnecessary problems to the machine running the software.
+- Ensuring that the process of catching the error allows the software to [exit gracefully][graceful-exit] and does not cause unnecessary problems to the machine running the software.
 - Storing information about the state of the software when an error occurs, and reporting this in an understandable format to the user.
 - Being aware of how imported libraries or modules report errors and incorporating this into the software that is using these libraries.
 
@@ -103,9 +105,29 @@ Once software is out of an initial development phase, consideration should be gi
 
 The following should be done when logging:
 
-- Logging should have different levels. Log messages should be classified into categories e.g. "Information", "Error", "Debug", each of these growing in how many messages are written to them (i.e. everything in "Information" is repeated in "Error", and so on), and either separated into different log files or clearly marked within a single log file for ease of separating out e.g. "Information" from "Debug" via the use of searching tools.
+- Logging should have different levels. Log messages should be classified into categories e.g. "Information" (INFO), "Warning" (WARN), "Error" (ERROR), "Debug" (DEBUG), with each of these growing in how many messages are written to them (i.e. everything in "Warning" is repeated in "Error", and so on), and either separated into different log files or clearly marked within a single log file for ease of separating out e.g. "Information" from "Debug" via the use of searching tools.
+- These levels, especially the ERROR level, can also be split up into e.g. low-level, medium-severity, high-severity, depending on the nature of the error (see example below).
 - Logging should be time-stamped. In particular, if logging messages are coming from different places, it should be clear when and from where the message originated.
-- Logging should by default not report too much information, particularly if there is a real-time aspect or memory considerations within the code.
+- Logging should by default not report too much information, particularly if there is a real-time aspect, memory considerations or required performance levels within the code.
+
+Take the example of reading in a config file as part of updating configuration settings. The default flow could be
+
+- Load configuration file from disk
+- Update the internal defaults for each setting specified in the file
+- Allow edits to the configuration
+- Save the updated configuration to file
+
+In this case, you might log the following information from the above flow
+
+- You would log as INFO that the config was being changed
+- If the configuration file was missing, log this as INFO (it's not an error, as the software has internal defaults)
+- If the configuration file exists but is misisng content, log this as WARN (perhaps it's an old config from an earlier release)
+- If a setting is incorrect but can be handled (e.g. something set out of bounds that could be adjusted to the minimum or maximum), log as an ERROR (low-level).
+- If a setting is incorrect and cannot be handled directly, so the software resorts to the default config value, this could be logged as an ERROR (medium-severity).
+- If an error cannot be recovered from but doesn't cause a crash (e.g. the software is unable to write or save the updated configuration file), this could be logged as an ERROR (high-severity)
+- Finally, if the software crashes due to exceptional circumstances, an exit handler can be used to capture any [traceback][traceback-python] and this can be added to the log.
+
+DEBUG logging should be used when investigating errors, and should be set up so that as much useful information as possible is available to the investigator. It should never be set as the default logging level as the process of writing out information is often processor- or memory-intensive and hurts performance.
 
 ## How do we report errors?
 
@@ -136,7 +158,7 @@ except TypeError as err:
 
 In this example, the software catches the error and exits the program.
 
-In a real-world example some of the print statements here would likely be part of a logging system.
+In a real-world example some of the print statements here would be part of a logging system.
 
 ### Considerations
 
@@ -162,7 +184,11 @@ This is a glossary and a suggested list of tool-specific sub-tasks to have a loo
 {% endif %}
 
 [logging-computing]: https://en.wikipedia.org/wiki/Logging_(computing)
+[error-message]: https://en.wikipedia.org/wiki/Error_message
 [exception-handling]: https://en.wikipedia.org/wiki/Exception_handling
+[core-dump]: https://en.wikipedia.org/wiki/Core_dump
+[stack-trace]: https://en.wikipedia.org/wiki/Stack_trace
+[graceful-exit]: https://en.wikipedia.org/wiki/Graceful_exit
 [logging-python]: https://docs.python.org/3/library/logging.html
 [logging-c++-boost]: https://www.boost.org/doc/libs/latest/libs/log/doc/html/index.html
 [logging-R-cran-logger]: https://cran.r-project.org/web/packages/logger/vignettes/Intro.html
@@ -176,3 +202,4 @@ This is a glossary and a suggested list of tool-specific sub-tasks to have a loo
 [errors-c#]: https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/exception-handling
 [errors-java]: https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html
 [testing]: ./testing_software
+[traceback-python]: https://docs.python.org/3/library/traceback.html
